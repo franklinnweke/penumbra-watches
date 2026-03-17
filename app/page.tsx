@@ -73,7 +73,7 @@ export default async function HomePage() {
             Three watches. Three expressions of the same idea: time, beautifully restrained in dark tones.
           </p>
         </div>
-        <div className="grid gap-16 md:grid-cols-2">
+        <div className="grid gap-8 md:gap-12 md:grid-cols-3">
           {featured.map((product) => (
             <ProductCard key={product.id} product={product} />
           ))}
