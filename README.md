@@ -32,7 +32,7 @@ This is a **frontend-focused** project. Payments, backend persistence, and compl
 To experience the storefront and the try-on feature yourself:
 
 ### Prerequisites
-- Node.js 20.9+
+- Node.js 22.0+
 - A Google Gemini API Key (required for the AI polish pass)
 
 ### Setup
