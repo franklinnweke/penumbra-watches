@@ -1,97 +1,59 @@
-# Penumbra
+# Penumbra: AI-Powered Watch Try-On
 
-A polished demo storefront for a fictional luxury watch brand, built to showcase frontend engineering, component structure, and product storytelling.
+Penumbra is a frontend engineering showcase built to explore how modern web technologies and AI can bridge the gap between digital storefronts and physical products. 
 
-This project is intentionally a **demo**: no real payments and no persistent customer backend yet. Architecture is geared entirely towards frontend styling, responsive design, and component reusability.
+At its core, Penumbra is a luxury watch e-commerce UI—but its standout feature is a real-time, AI-driven wrist try-on experience. 
 
-## What It Is Today
+## The Try-On Experience ⌚️✨
 
-Penumbra is a Next.js App Router application with:
-- Product catalog and product detail pages
-- Client-side cart with persisted state (Zustand)
-- Checkout form that generates mock orders
-- Journal and craft/editorial pages
-- Reusable UI components and typed domain models
+Shopping for watches online usually means staring at static images and guessing how the timepiece will look on *your* wrist. Penumbra solves this by letting you try the watch on right from your browser.
 
-## Tech Stack
+**How it works:**
+1. **Snap a Picture:** Upload or take a photo of your wrist using your device.
+2. **Real-Time Computer Vision:** The app uses MediaPipe's client-side machine learning models to detect your hand landmarks. It calculates the exact scale, rotation, and anatomical anchor point of your wrist to perfectly position the watch overlay.
+3. **The AI Polish Pass:** Placing a transparent digital image over a photo usually looks exactly like what it is—a digital sticker. To fix this, Penumbra sends the rough composite to Gemini (via the `@google/genai` SDK). The AI acts as a digital retoucher, adding realistic skin compression, dynamic shadows, and blending the strap into your wrist without altering the intricate details of the watch face.
 
-- Next.js 16 (App Router)
-- React 19
-- TypeScript
-- Tailwind CSS
-- Zustand
+The result is a highly realistic preview of the watch on your actual hand, powered entirely by a modern Next.js stack.
 
-## Project Structure
+## Tech Stack & Architecture
 
-```text
-app/
-  page.tsx                  # Home
-  watches/page.tsx          # Product list
-  watches/[id]/page.tsx     # Product detail
-  cart/page.tsx             # Cart
-  checkout/page.tsx         # Checkout form + mock order creation
-  thank-you/page.tsx        # Confirmation page
-  craft/page.tsx            # Brand/craft page
-  journal/page.tsx          # Journal listing
-  journal/[slug]/page.tsx   # Journal article page
+This is a **frontend-focused** project. Payments, backend persistence, and complex server logic are intentionally mocked. The architecture is geared entirely towards UI styling, responsive layouts, and orchestrating complex client-side computer vision with serverless AI generation.
 
-components/
-  ProductCard.tsx
-  ProductDetailContent.tsx
-  QuantitySelector.tsx
-  layout/Navbar.tsx
-  layout/Footer.tsx
-  ui/Button.tsx
-  ui/Input.tsx
-  ui/Spinner.tsx
+- **Framework:** Next.js 16 (App Router) & React 19
+- **Language:** TypeScript
+- **Styling:** Tailwind CSS (emphasizing a dark, premium aesthetic)
+- **Computer Vision:** `@mediapipe/tasks-vision` (WASM-based local landmark detection)
+- **AI Integration:** `@google/genai` (Serverless API routes for the try-on polish pass)
+- **Background Removal:** `@imgly/background-removal-node` (for generating the clean product overlays)
+- **State Management:** Zustand (Persisted client-side cart)
 
-services/productService.ts    # Mock data and order creation service
-store/cartStore.ts           # Client cart state (persisted)
-types/index.ts               # Shared TypeScript domain types
-```
+## Running Locally
 
-## Security
-
-What is intentionally still mocked:
-- Payment processing
-- Backend persistence
-- Cart and order integrity are still client-side in this demo (not server-authoritative)
-
-## Local Development
+To experience the storefront and the try-on feature yourself:
 
 ### Prerequisites
-
 - Node.js 20.9+
-- npm
+- A Google Gemini API Key (required for the AI polish pass)
 
-### Run
+### Setup
 
-```bash
-npm install
-npm run dev
-```
+1. **Install dependencies:**
+   ```bash
+   npm install
+   ```
 
-Open `http://localhost:3000`.
+2. **Configure your environment:**
+   Create a `.env.local` file in the root directory and add your Gemini API key:
+   ```env
+   GEMINI_API_KEY=your_api_key_here
+   ```
 
-### Other Scripts
+3. **Start the development server:**
+   ```bash
+   npm run dev
+   ```
 
-```bash
-npm run lint
-npm run build
-npm start
-```
+Visit `http://localhost:3000` to browse the collection and test the Try-On feature.
 
-## Current Limitations
-
-- No real backend database
-- No payment provider integration
-- Cart and checkout state are demo-only
-
-## Target Feature Roadmap: Wrist Try-On
-
-The long-term goal is to let users select a watch, upload/take a hand photo, and preview that watch on their wrist realistically. 
-
-For the full technical outline covering the proposed Vision/Rendering pipeline, required architectural changes, and phased delivery plan, see the detailed [Try-On Roadmap Document (docs/TRY_ON_ROADMAP.md)](./docs/TRY_ON_ROADMAP.md).
-
-If you are reviewing this repository as a portfolio project: this code intentionally demonstrates clean frontend patterns and clean architecture for a demo, with a clear path toward a production-grade AI try-on system.
-
+---
+*Note: This is a portfolio project designed to demonstrate clean frontend patterns, luxury UI/UX, and the practical application of generative AI in e-commerce.*
