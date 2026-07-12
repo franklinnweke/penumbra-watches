@@ -1,4 +1,10 @@
 import Image from 'next/image';
+import type { Metadata } from 'next';
+
+export const metadata: Metadata = {
+  title: 'The Craft — Penumbra Watches',
+  description: 'Obsessive finishing, human touch, and movement revealed. Learn how Penumbra watches are made in our Geneva atelier.',
+};
 
 export default function CraftPage() {
   return (

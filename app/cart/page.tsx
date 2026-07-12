@@ -1,5 +1,6 @@
 'use client';
 
+import React, { useState, useEffect } from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
 import QuantitySelector from '@/components/QuantitySelector';
@@ -7,6 +8,19 @@ import { useCartStore } from '@/store/cartStore';
 
 export default function CartPage() {
   const { items, totalPrice, updateQuantity, removeItem } = useCartStore();
+  const [isMounted, setIsMounted] = useState(false);
+
+  useEffect(() => {
+    setIsMounted(true);
+  }, []);
+
+  if (!isMounted) {
+    return (
+      <div className="container mx-auto px-4 py-40 max-w-5xl text-center">
+        <div className="w-8 h-8 border-2 border-accent border-t-transparent rounded-full animate-spin mx-auto" />
+      </div>
+    );
+  }
 
   if (items.length === 0) {
     return (

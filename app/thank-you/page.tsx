@@ -1,11 +1,17 @@
 import Link from 'next/link';
+import type { Metadata } from 'next';
+
+export const metadata: Metadata = {
+  title: 'Thank You — Penumbra Watches',
+  description: 'Your reservation is confirmed. We will follow up shortly.',
+};
 
 interface ThankYouPageProps {
-  searchParams: { orderId?: string };
+  searchParams: Promise<{ orderId?: string }>;
 }
 
-export default function ThankYouPage({ searchParams }: ThankYouPageProps) {
-  const orderId = searchParams.orderId;
+export default async function ThankYouPage({ searchParams }: ThankYouPageProps) {
+  const { orderId } = await searchParams;
 
   return (
     <div className="text-center py-32 space-y-6">

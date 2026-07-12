@@ -11,7 +11,7 @@ const Footer: React.FC = () => {
           <Link href="/">Home</Link>
           <Link href="/watches">Watches</Link>
           <Link href="/journal">Journal</Link>
-          <Link href="/checkout">Checkout</Link>
+          <Link href="/craft">Craft</Link>
         </div>
         <p className="text-xs text-primary/40">&copy; {new Date().getFullYear()} Penumbra Genève</p>
       </div>

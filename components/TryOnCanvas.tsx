@@ -272,8 +272,17 @@ const TryOnCanvas: React.FC<TryOnCanvasProps> = ({ product }) => {
             {/* Upload area */}
             {status === 'idle' && (
                 <div
-                    className="border-2 border-dashed border-primary/30 rounded-sm p-16 text-center cursor-pointer hover:border-accent/50 transition-colors"
+                    className="border-2 border-dashed border-primary/30 rounded-sm p-16 text-center cursor-pointer hover:border-accent/50 transition-colors focus:outline-none focus:border-accent/50"
                     onClick={() => fileInputRef.current?.click()}
+                    role="button"
+                    tabIndex={0}
+                    aria-label="Upload a wrist photo"
+                    onKeyDown={(e) => {
+                        if (e.key === 'Enter' || e.key === ' ') {
+                            e.preventDefault();
+                            fileInputRef.current?.click();
+                        }
+                    }}
                 >
                     <input
                         ref={fileInputRef}
@@ -369,6 +378,7 @@ const TryOnCanvas: React.FC<TryOnCanvasProps> = ({ product }) => {
                                     value={adjustments.scale}
                                     onChange={(e) => handleAdjustment('scale', parseFloat(e.target.value))}
                                     className="w-full accent-accent"
+                                    aria-label="Watch scale adjustment"
                                 />
                             </div>
 
@@ -385,6 +395,7 @@ const TryOnCanvas: React.FC<TryOnCanvasProps> = ({ product }) => {
                                     value={adjustments.rotation}
                                     onChange={(e) => handleAdjustment('rotation', parseFloat(e.target.value))}
                                     className="w-full accent-accent"
+                                    aria-label="Watch rotation adjustment"
                                 />
                             </div>
 
@@ -402,6 +413,7 @@ const TryOnCanvas: React.FC<TryOnCanvasProps> = ({ product }) => {
                                         value={adjustments.offsetX}
                                         onChange={(e) => handleAdjustment('offsetX', parseFloat(e.target.value))}
                                         className="w-full accent-accent"
+                                        aria-label="Horizontal position adjustment"
                                     />
                                 </div>
                                 <div className="space-y-1">
@@ -417,6 +429,7 @@ const TryOnCanvas: React.FC<TryOnCanvasProps> = ({ product }) => {
                                         value={adjustments.offsetY}
                                         onChange={(e) => handleAdjustment('offsetY', parseFloat(e.target.value))}
                                         className="w-full accent-accent"
+                                        aria-label="Vertical position adjustment"
                                     />
                                 </div>
                             </div>

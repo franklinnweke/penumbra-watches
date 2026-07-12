@@ -1,9 +1,39 @@
 import { notFound } from 'next/navigation';
 import Link from 'next/link';
+import Image from 'next/image';
+import type { Metadata } from 'next';
 import { getJournalPostBySlug, getJournalPosts } from '@/services/productService';
 
 interface JournalPageProps {
   params: Promise<{ slug: string }>;
+}
+
+export async function generateMetadata({ params }: JournalPageProps): Promise<Metadata> {
+  const { slug } = await params;
+  const post = await getJournalPostBySlug(slug);
+
+  if (!post) {
+    return {
+      title: 'Post Not Found — Penumbra Journal',
+    };
+  }
+
+  return {
+    title: `${post.title} — Penumbra Journal`,
+    description: post.excerpt,
+    openGraph: {
+      title: `${post.title} — Penumbra Journal`,
+      description: post.excerpt,
+      images: [
+        {
+          url: post.imageUrl,
+          width: 800,
+          height: 450,
+          alt: post.title,
+        },
+      ],
+    },
+  };
 }
 
 export async function generateStaticParams() {
@@ -31,7 +61,16 @@ export default async function JournalArticlePage({ params }: JournalPageProps) {
             {post.date} · {post.author}
           </p>
         </div>
-        <img src={post.imageUrl} alt={post.title} className="w-full h-auto object-cover aspect-video" />
+        <div className="relative w-full aspect-video overflow-hidden rounded-sm bg-surface">
+          <Image
+            src={post.imageUrl}
+            alt={post.title}
+            fill
+            className="object-cover"
+            sizes="(max-width: 768px) 100vw, 768px"
+            priority
+          />
+        </div>
         <div className="space-y-6 text-lg text-lunar-white/80">
           {post.content.map((paragraph, index) => (
             <p key={`${post.slug}-${index}`}>{paragraph}</p>

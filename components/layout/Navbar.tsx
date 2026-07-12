@@ -42,6 +42,7 @@ const Navbar: React.FC = () => {
 
   const navItems = [
     { href: '/watches', label: 'Watches' },
+    { href: '/try-on', label: 'Try On' },
     { href: '/craft', label: 'Craft' },
     { href: '/journal', label: 'Journal' },
   ];

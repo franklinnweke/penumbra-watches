@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import Image from 'next/image';
 import { getJournalPosts } from '@/services/productService';
 
 export const metadata = {
@@ -22,7 +23,15 @@ export default async function JournalPage() {
         {posts.map((post) => (
           <article key={post.slug} className="space-y-4">
             <Link href={`/journal/${post.slug}`} className="group">
-              <img src={post.imageUrl} alt={post.title} className="w-full h-auto object-cover aspect-video" />
+              <div className="relative w-full aspect-video overflow-hidden rounded-sm bg-surface">
+                <Image
+                  src={post.imageUrl}
+                  alt={post.title}
+                  fill
+                  className="object-cover"
+                  sizes="(max-width: 768px) 100vw, 768px"
+                />
+              </div>
               <div className="mt-6 space-y-2">
                 <h2 className="font-display text-3xl text-primary">{post.title}</h2>
                 <p className="text-sm font-mono text-primary/60">

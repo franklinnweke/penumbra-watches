@@ -1,5 +1,6 @@
 import { notFound } from 'next/navigation';
-import { getProductById } from '@/services/productService';
+import type { Metadata } from 'next';
+import { getProductById, getProducts } from '@/services/productService';
 import TryOnCanvas from '@/components/TryOnCanvas';
 import Link from 'next/link';
 import Image from 'next/image';
@@ -8,18 +9,68 @@ interface TryOnPageProps {
     searchParams: Promise<{ watch?: string }>;
 }
 
+export async function generateMetadata({ searchParams }: TryOnPageProps): Promise<Metadata> {
+    const { watch: watchId } = await searchParams;
+    if (!watchId) return { title: 'Virtual Try-On — Penumbra Watches' };
+    
+    const product = await getProductById(watchId);
+    if (!product) return { title: 'Virtual Try-On — Penumbra Watches' };
+
+    return {
+        title: `Virtual Try-On: ${product.name} — Penumbra Watches`,
+        description: `See how the ${product.name} looks on your wrist in real time using our AI-powered virtual try-on tool.`,
+    };
+}
+
+
 export default async function TryOnPage({ searchParams }: TryOnPageProps) {
     const { watch: watchId } = await searchParams;
+    const products = await getProducts();
 
-    if (!watchId) {
+    const product = watchId ? await getProductById(watchId) : null;
+
+    if (watchId && !product) {
         notFound();
     }
-
-    const product = await getProductById(watchId);
 
     if (!product) {
-        notFound();
+        return (
+            <div className="container mx-auto px-4 py-24 max-w-4xl space-y-12 min-h-[70vh] flex flex-col justify-center">
+                <div className="text-center space-y-4 max-w-2xl mx-auto mb-6">
+                    <h1 className="font-display text-4xl uppercase tracking-[0.3em] text-primary">Virtual Try-On</h1>
+                    <p className="text-primary/70 text-sm">
+                        Experience the Series 01 Core Collection on your own wrist. Select a model below to begin.
+                    </p>
+                </div>
+                <div className="grid gap-8 sm:grid-cols-3">
+                    {products.map((p) => (
+                        <div key={p.id} className="bg-surface/50 border border-primary/10 rounded-sm p-6 flex flex-col items-center justify-between text-center space-y-6 hover:border-accent/40 transition-all duration-300 group">
+                            <div className="relative w-48 h-48">
+                                <Image
+                                    src={p.imageUrls[0]}
+                                    alt={p.name}
+                                    fill
+                                    className="object-cover group-hover:scale-105 transition-transform duration-500"
+                                    sizes="192px"
+                                />
+                            </div>
+                            <div className="space-y-1">
+                                <h3 className="font-display text-lg uppercase tracking-[0.1em] text-primary">{p.name}</h3>
+                                <p className="font-mono text-xs text-primary/50">{p.referenceCode}</p>
+                            </div>
+                            <Link
+                                href={`/try-on?watch=${p.id}`}
+                                className="w-full py-2.5 bg-transparent border border-primary/30 text-primary text-xs uppercase tracking-[0.2em] font-body hover:border-accent hover:text-accent hover:bg-accent/5 transition-all text-center block"
+                            >
+                                Select Model
+                            </Link>
+                        </div>
+                    ))}
+                </div>
+            </div>
+        );
     }
+
 
     return (
         <div className="container mx-auto px-4 py-24 max-w-3xl">

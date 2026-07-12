@@ -1,4 +1,10 @@
 import Link from 'next/link';
+import type { Metadata } from 'next';
+
+export const metadata: Metadata = {
+  title: 'Page Not Found — Penumbra Watches',
+  description: 'The requested page was not found.',
+};
 
 export default function NotFound() {
     return (
