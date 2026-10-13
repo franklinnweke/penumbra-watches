@@ -9,19 +9,19 @@ export default async function HomePage() {
   const featured = await getFeaturedProducts();
 
   return (
-    <div className="space-y-48 md:space-y-64 pb-24 overflow-hidden">
+    <div className="space-y-16 sm:space-y-20 md:space-y-64 pb-12 md:pb-24 overflow-hidden">
       {/* Hero Section */}
       <section
-        className="h-[90vh] min-h-[520px] flex flex-col items-center justify-center text-center bg-cover bg-center px-4"
+        className="min-h-[calc(100svh-10rem)] md:h-[90vh] md:min-h-[520px] flex flex-col items-center justify-center text-center bg-cover bg-center px-4 py-8 md:py-12"
         style={{
           backgroundImage: `linear-gradient(rgba(0,0,0,0.75), rgba(0,0,0,0.75)), url('/image/penumbra-hero-bg.png')`,
         }}
       >
-        <FadeIn direction="up" duration={0.8} delay={0.2} className="max-w-3xl px-4">
-          <p className="tracking-[0.4em] md:tracking-[0.8em] text-xs md:text-sm font-display text-primary/70 mb-6">
+        <FadeIn direction="up" duration={0.8} delay={0.2} className="w-full min-w-0 max-w-3xl md:px-4">
+          <p className="tracking-normal text-xs md:text-sm font-display text-primary/70 mb-4 md:mb-6">
             PENUMBRA
           </p>
-          <h1 className="font-display text-4xl sm:text-5xl md:text-6xl uppercase tracking-[0.15em] md:tracking-[0.3em] text-primary">
+          <h1 className="font-display text-3xl sm:text-5xl md:text-6xl uppercase tracking-normal text-primary">
             Quiet Confidence.
           </h1>
           <p className="mt-6 text-base sm:text-lg text-lunar-white/80 leading-relaxed">
@@ -31,7 +31,7 @@ export default async function HomePage() {
           <div className="mt-8">
             <Link
               href="#collection"
-              className="group inline-flex items-center text-primary/80 hover:text-primary text-base sm:text-lg"
+              className="group inline-flex min-h-11 items-center text-primary/80 hover:text-primary text-base sm:text-lg focus-visible:outline focus-visible:outline-2 focus-visible:outline-accent focus-visible:outline-offset-4"
             >
               Discover the collection
               <span className="ml-2 transition-transform duration-300 group-hover:translate-x-1">&rarr;</span>
@@ -41,11 +41,11 @@ export default async function HomePage() {
       </section>
 
       {/* Philosophy Section */}
-      <section className="bg-surface py-24">
+      <section className="bg-surface py-12 sm:py-16 md:py-24">
         <div className="container mx-auto px-4 max-w-3xl text-center">
           <FadeIn direction="up" duration={0.8}>
             <div className="space-y-6">
-              <h2 className="font-display text-4xl uppercase tracking-[0.3em] text-primary">Our philosophy is simple.</h2>
+              <h2 className="font-display text-2xl sm:text-3xl md:text-4xl uppercase tracking-normal text-primary">Our philosophy is simple.</h2>
               <p className="text-lg text-lunar-white/80">
                 We believe the best things don’t shout for attention. They earn it. We build watches with restraint and obsession
                 over every detail — the ones you’ll notice and the ones you won’t.
@@ -62,7 +62,7 @@ export default async function HomePage() {
       {/* Craft Film Section */}
       <section className="container mx-auto px-4 max-w-5xl text-center space-y-8">
         <FadeIn direction="up" duration={0.8}>
-          <h2 className="font-display text-3xl uppercase tracking-[0.3em] text-primary/80">Watch the craft</h2>
+          <h2 className="font-display text-2xl md:text-3xl uppercase tracking-normal text-primary/80">Watch the craft</h2>
         </FadeIn>
         <FadeIn direction="none" duration={1} delay={0.2}>
           <div className="relative aspect-video bg-black overflow-hidden rounded-sm">
@@ -82,7 +82,7 @@ export default async function HomePage() {
       <section id="collection" className="container mx-auto px-4 space-y-16">
         <div className="text-center max-w-3xl mx-auto">
           <FadeIn direction="up" duration={0.6}>
-            <h2 className="font-display text-3xl uppercase tracking-[0.3em] text-primary">Series 01 — Core Collection</h2>
+            <h2 className="font-display text-2xl md:text-3xl uppercase tracking-normal text-primary">Series 01 — Core Collection</h2>
             <p className="mt-4 text-lg text-lunar-white/80">
               Three watches. Three expressions of the same idea: time, beautifully restrained in dark tones.
             </p>
@@ -98,9 +98,9 @@ export default async function HomePage() {
       </section>
 
       {/* Newsletter Section */}
-      <section className="container mx-auto px-4 max-w-xl text-center pb-20">
+      <section className="container mx-auto px-4 max-w-xl text-center pb-4 md:pb-20">
         <FadeIn direction="up" duration={0.8}>
-          <h2 className="text-2xl font-display uppercase tracking-[0.25em] text-primary/80">Stay in the loop.</h2>
+          <h2 className="text-2xl font-display uppercase tracking-normal text-primary/80">Stay in the loop.</h2>
           <p className="mt-4 text-lunar-white/70">
             New releases, service notes, and the occasional thought on craft. We write infrequently and only when we have
             something worth saying.

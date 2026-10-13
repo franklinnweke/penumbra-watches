@@ -15,6 +15,22 @@ a {
   @apply transition-colors duration-300;
 }
 
+/* Keep display headings readable without widening narrow product pages. */
+@media (max-width: 767px) {
+  h1.font-display {
+    font-size: 2rem;
+    line-height: 1.2;
+    letter-spacing: 0;
+    overflow-wrap: break-word;
+  }
+
+  h2.font-display,
+  h3.font-display {
+    letter-spacing: 0;
+    overflow-wrap: break-word;
+  }
+}
+
 /* Custom range slider styling */
 input[type='range'] {
   -webkit-appearance: none;
